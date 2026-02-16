@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>新年祝福小工具</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 500px;
+            width: 100%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 28px;
+        }
+
+        .emoji {
+            font-size: 60px;
+            margin-bottom: 20px;
+            display: block;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .blessing-box {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 15px;
+            padding: 30px 20px;
+            margin: 30px 0;
+            min-height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .blessing-box:hover {
+            transform: scale(1.02);
+        }
+
+        .blessing-text {
+            font-size: 20px;
+            color: #2c3e50;
+            line-height: 1.6;
+            font-weight: 500;
+            animation: textAppear 0.5s ease-out;
+        }
+
+        @keyframes textAppear {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 18px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+            font-weight: 600;
+        }
+
+        .button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        .button:active {
+            transform: translateY(0);
+        }
+
+        .footer {
+            margin-top: 30px;
+            color: #888;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <span class="emoji">🎊</span>
+        <h1>新年祝福小工具</h1>
+        
+        <div class="blessing-box">
+            <div class="blessing-text" id="blessing">点击按钮获取祝福</div>
+        </div>
+        
+        <button class="button" onclick="getRandomBlessing()">✨ 获取祝福</button>
+        
+        <div class="footer">
+            🎆 新年快乐，万事如意！
+        </div>
+    </div>
+
+    <script>
+        const blessings = [
+            "新年快乐，愿你万事如意！",
+            "龙马精神，大展宏图！",
+            "心想事成，步步高升！",
+            "阖家幸福，团团圆圆！",
+            "财源广进，事业有成！",
+            "身体健康，笑口常开！",
+            "平安喜乐，福星高照！",
+            "岁岁平安，年年有余！",
+            "好运连连，心想事成！",
+            "吉祥如意，幸福美满！",
+            "事业顺利，前程似锦！",
+            "家庭和睦，生活美满！",
+            "新年新气象，好运跟着来！",
+            "福气满满，喜气洋洋！",
+            "春风得意，马到成功！"
+        ];
+
+        let lastIndex = -1;
+
+        function getRandomBlessing() {
+            let randomIndex;
+            
+            // 确保不连续出现相同的祝福
+            do {
+                randomIndex = Math.floor(Math.random() * blessings.length);
+            } while (randomIndex === lastIndex);
+            
+            lastIndex = randomIndex;
+            
+            const blessingElement = document.getElementById('blessing');
+            blessingElement.style.animation = 'none';
+            blessingElement.offsetHeight; // 触发重排
+            blessingElement.style.animation = 'textAppear 0.5s ease-out';
+            blessingElement.textContent = blessings[randomIndex];
+        }
+
+        // 页面加载时显示一条祝福
+        window.onload = getRandomBlessing;
+    </script>
+</body>
+</html>
